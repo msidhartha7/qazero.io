@@ -1,0 +1,39 @@
+# QA Zero
+
+> AI-powered QA built exclusively for mobile teams shipping React Native and Flutter apps.
+
+QA Zero automatically generates, runs, and self-heals test suites for mobile apps — no test code to write, no device farm to configure, no QA hire required. It integrates into your existing CI/CD pipeline and blocks regressions before they reach the App Store.
+
+## What it does
+
+- Analyzes your app's critical user journeys and auto-generates test cases (onboarding, auth, checkout, payments, deep links)
+- Runs your test matrix across the device and OS combinations that match your actual user traffic
+- Self-heals tests when your UI changes — no brittle selectors, no manual updates
+- Reports pass/fail results directly in pull requests via GitHub Actions, Fastlane, Expo EAS Build, and Bitrise
+- Goes from repo connection to first automated test run in under 30 minutes
+
+## Who it's for
+
+Mobile engineering teams of 5–50 engineers shipping React Native or Flutter apps on a weekly cadence — teams that cannot afford to staff dedicated QA manually and need regression coverage without a test suite overhead.
+
+## Supported frameworks
+
+- React Native (including Expo managed and bare workflows)
+- Flutter
+- Kotlin, Swift native, and Ionic are on the roadmap
+
+## Key facts
+
+- 53% of users uninstall after a single crash — they do not file a bug report
+- Manual QA catches fewer than 50% of bugs per stage on average
+- 72% of QA teams now use AI for test generation (Katalon, State of Software Quality 2025)
+- Industry benchmark for top-tier mobile apps: 99.95% crash-free sessions
+
+## Status
+
+Currently in early access / waitlist phase. Launch target: Q3 2026. Pricing details to be announced closer to launch.
+
+## Contact
+
+- Email: hello@qazero.io
+- Waitlist: https://qazero.io/#final-cta
