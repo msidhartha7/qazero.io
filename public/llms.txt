@@ -1,37 +1,60 @@
 # QA Zero
 
-> AI-powered QA built exclusively for mobile teams shipping React Native and Flutter apps.
+> A swarm of AI power users — each with a name, habits, and the exact kind of behaviour that causes production crashes — that explores your app the way real people actually do and reports what breaks.
 
-QA Zero automatically generates, runs, and self-heals test suites for mobile apps — no test code to write, no device farm to configure, no QA hire required. It integrates into your existing CI/CD pipeline and blocks regressions before they reach the App Store.
+QA Zero deploys a configurable swarm of AI agents against your React Native or Flutter app. Each agent is a persona: a named character with feature affinities, behavioural quirks, and a usage pattern modelled on real user segments. Agents explore the app in parallel, make real-time decisions based on who they are, and file structured bug reports automatically. No test code. No scripts. Bugs found before your users find them.
 
-## What it does
+## Core concept
 
-- Analyzes your app's critical user journeys and auto-generates test cases (onboarding, auth, checkout, payments, deep links)
-- Runs your test matrix across the device and OS combinations that match your actual user traffic
-- Self-heals tests when your UI changes — no brittle selectors, no manual updates
-- Reports pass/fail results directly in pull requests via GitHub Actions, Fastlane, Expo EAS Build, and Bitrise
-- Goes from repo connection to first automated test run in under 30 minutes
+Scripted tests catch what you planned for. Real users break what you didn't. QA Zero gives you the real users — before you ship.
 
-## Who it's for
+Every agent runs a vision model that looks at each screen and decides what that persona would do next. After every action, a separate LLM judges the resulting screen state and flags anything that would make a real user close the app — crashes, stuck spinners, broken layouts, wrong screens, missing content.
 
-Mobile engineering teams of 5–50 engineers shipping React Native or Flutter apps on a weekly cadence — teams that cannot afford to staff dedicated QA manually and need regression coverage without a test suite overhead.
+## How it works
+
+1. **Define your personas** — Give each agent a name, role, and usage pattern with feature affinity weights. Example: Sarah is a power checkout user who always uses Apple Pay and rage-taps anything that takes more than two seconds. Rohan is a first-timer who skips tutorials and goes straight for the most advanced feature. Maria enters emojis in every text field.
+2. **The swarm runs** — Agents are deployed in parallel. They make decisions in real time, not from a script.
+3. **Every step is judged** — After each action, an LLM evaluates the screen state for anything that looks wrong.
+4. **Bug reports file themselves** — When something breaks: persona, full action sequence, screenshot, screen state, severity, and reproduction path are packaged into a structured report. Deduplicated against existing issues. Filed to GitHub Issues, Linear, or Slack automatically.
+
+## Example agents (built-in persona templates)
+
+- **Sarah, 32 — Power checkout user.** Always uses Apple Pay. Rage-taps delays. Never reads error messages. Finds: checkout hangs on Apple Pay when cart exceeds $500.
+- **Rohan, 24 — New user, first session.** Skips all onboarding. Goes straight for advanced features. Tries things in the wrong order. Finds: onboarding step 4 never advances on fresh Android install.
+- **Maria, 41 — Edge case magnet.** Pastes clipboard content into every field. Enters emojis in all text inputs. Tries actions that shouldn't be possible. Finds: emoji in Last Name crashes app with unhandled exception.
+
+## Bug report format
+
+Every bug report includes: severity (CRITICAL / HIGH / MEDIUM), agent name and role, session time, device and OS, PR reference, numbered steps to reproduce, expected vs actual outcome, the verbatim anomaly observation from the vision LLM, attached screenshot, full action trace, and the GitHub/Linear issue number it was filed to. Duplicates are checked before filing.
+
+## CI/CD integration
+
+Connects to your pipeline in under 30 minutes. Every PR triggers a swarm run. Pass/fail appears directly in the pull request. If a persona finds something that breaks, the PR is blocked. Integrations: GitHub Actions, Fastlane, Expo EAS Build, Bitrise.
 
 ## Supported frameworks
 
-- React Native (including Expo managed and bare workflows)
-- Flutter
-- Kotlin, Swift native, and Ionic are on the roadmap
+- React Native — Expo managed and bare workflows (live)
+- Flutter — all flavours (live)
+- Kotlin, Swift, Ionic — roadmap
+
+## How QA Zero differs from alternatives
+
+| Approach | Real-user bugs | Self-heals | Test code required | Feels like a user |
+|---|---|---|---|---|
+| Manual QA | Sometimes | No | Human-written | Yes |
+| Scripted automation | No | No | Human-written | No |
+| AI test generation | No | Partial | AI-generated | No |
+| QA Zero swarm | Yes | Yes | None | Yes |
 
 ## Key facts
 
-- 53% of users uninstall after a single crash — they do not file a bug report
-- Manual QA catches fewer than 50% of bugs per stage on average
-- 72% of QA teams now use AI for test generation (Katalon, State of Software Quality 2025)
-- Industry benchmark for top-tier mobile apps: 99.95% crash-free sessions
+- 53% of users uninstall after a single crash — without filing a bug report
+- Manual QA catches fewer than 50% of bugs per release stage on average
+- QA Zero requires zero tests to write, ever
 
 ## Status
 
-Currently in early access / waitlist phase. Launch target: Q3 2026. Pricing details to be announced closer to launch.
+Early access / waitlist. Launch target: Q3 2026.
 
 ## Contact
 
